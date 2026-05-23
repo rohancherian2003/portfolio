@@ -134,18 +134,11 @@
       right: 0;
       z-index: 100;
       display: flex;
-      justify-content: space-between;
       align-items: center;
       padding: 1.25rem 4rem;
       background: rgba(3, 2, 10, 0.7);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
     }
 
     .theme-toggle-btn {
@@ -162,6 +155,8 @@
       transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
       outline: none;
       padding: 0;
+      margin-left: 2.5rem;
+      flex-shrink: 0;
     }
 
     .theme-toggle-btn:hover {
@@ -235,6 +230,7 @@
       display: flex;
       gap: 2.5rem;
       list-style: none;
+      margin-left: auto;
     }
 
     .nav-links a {
@@ -1305,21 +1301,11 @@
       nav {
         padding: 0.75rem 1.25rem !important;
         display: flex;
-        justify-content: space-between;
         align-items: center;
       }
 
       .nav-logo {
         flex-shrink: 0;
-      }
-
-      .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        flex-grow: 1;
-        justify-content: flex-end;
-        overflow: hidden;
       }
 
       /* Navbar Links */
@@ -1329,10 +1315,19 @@
         overflow-x: auto;
         white-space: nowrap;
         padding: 0.25rem 0;
-        margin-left: 1rem;
+        margin-left: 1.25rem;
+        margin-right: 1rem;
+        flex-grow: 1;
+        flex-shrink: 1;
+        min-width: 0;
         -webkit-overflow-scrolling: touch;
         -ms-overflow-style: none; /* IE and Edge */
         scrollbar-width: none; /* Firefox */
+      }
+
+      .theme-toggle-btn {
+        margin-left: 0;
+        flex-shrink: 0;
       }
 
       .nav-links::-webkit-scrollbar {
@@ -1536,20 +1531,18 @@
     <a href="#hero" class="nav-logo">
       <img src="profile.jpg" alt="Rohan K Cherian">
     </a>
-    <div class="nav-actions">
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-        <span class="theme-icon-sun">☀️</span>
-        <span class="theme-icon-moon">🌙</span>
-      </button>
-    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+      <span class="theme-icon-sun">☀️</span>
+      <span class="theme-icon-moon">🌙</span>
+    </button>
   </nav>
 
   <!-- HERO -->
