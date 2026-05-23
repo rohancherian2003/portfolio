@@ -32,6 +32,21 @@
       --glow-soft: rgba(168, 85, 247, 0.08);
     }
 
+    body.light-mode {
+      --void: #f8fafc;
+      --deep: #f1f5f9;
+      --layer: #e2e8f0;
+      --card: #ffffff;
+      --accent: #7c3aed;
+      --glow: #a855f7;
+      --cyan: #06b6d4;
+      --lime: #84cc16;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(124, 58, 237, 0.12);
+      --glow-soft: rgba(168, 85, 247, 0.04);
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -125,6 +140,73 @@
       background: rgba(3, 2, 10, 0.7);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .theme-toggle-btn {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--glow);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      outline: none;
+      padding: 0;
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: var(--glow);
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+    }
+
+    .theme-toggle-btn .theme-icon-sun {
+      display: block;
+      font-size: 0.95rem;
+    }
+    
+    .theme-toggle-btn .theme-icon-moon {
+      display: none;
+    }
+
+    body.light-mode .theme-toggle-btn .theme-icon-sun {
+      display: none;
+    }
+
+    body.light-mode .theme-toggle-btn .theme-icon-moon {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    /* LIGHT MODE STYLING ADJUSTMENTS */
+    body.light-mode nav {
+      background: rgba(248, 250, 252, 0.75);
+    }
+
+    body.light-mode .project-terminal {
+      background: #050310;
+      border-color: rgba(124, 58, 237, 0.15);
+      color: #e8e0f0;
+    }
+
+    body.light-mode .project-terminal .t-muted {
+      color: #6b5e8a;
+    }
+
+    body.light-mode .project-card:hover,
+    body.light-mode .cert-card:hover {
+      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.06), 0 0 30px rgba(124, 58, 237, 0.03);
     }
 
     .nav-logo {
@@ -1231,6 +1313,15 @@
         flex-shrink: 0;
       }
 
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-grow: 1;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+
       /* Navbar Links */
       .nav-links {
         display: flex;
@@ -1238,7 +1329,7 @@
         overflow-x: auto;
         white-space: nowrap;
         padding: 0.25rem 0;
-        margin-left: 1.25rem;
+        margin-left: 1rem;
         -webkit-overflow-scrolling: touch;
         -ms-overflow-style: none; /* IE and Edge */
         scrollbar-width: none; /* Firefox */
@@ -1427,6 +1518,11 @@
 </head>
 
 <body>
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light-mode');
+    }
+  </script>
 
   <!-- CUSTOM CURSOR -->
   <div id="cursor"></div>
@@ -1440,14 +1536,20 @@
     <a href="#hero" class="nav-logo">
       <img src="profile.jpg" alt="Rohan K Cherian">
     </a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-actions">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+        <span class="theme-icon-sun">☀️</span>
+        <span class="theme-icon-moon">🌙</span>
+      </button>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -1788,6 +1890,17 @@
   </div>
 
   <script>
+    // THEME TOGGLE
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      if (document.body.classList.contains('light-mode')) {
+        localStorage.setItem('theme', 'light');
+      } else {
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
     // CURSOR
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursor-ring');
@@ -1838,10 +1951,12 @@
     function drawStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const t = Date.now() * 0.001;
+      const isLight = document.body.classList.contains('light-mode');
+      const starColor = isLight ? '124,58,237' : '200,180,255';
       stars.forEach(s => {
         const op = s.opacity * (0.7 + 0.3 * Math.sin(t * 1.5 + s.twinkle));
         ctx.beginPath(); ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(200,180,255,${op})`; ctx.fill();
+        ctx.fillStyle = `rgba(${starColor},${op * (isLight ? 0.25 : 1)})`; ctx.fill();
         s.y -= s.speed; if (s.y < 0) { s.y = 1; s.x = Math.random(); }
       });
       requestAnimationFrame(drawStars);
