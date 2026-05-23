@@ -1218,16 +1218,36 @@
       }
 
       nav {
-        padding: 1rem 1.5rem !important;
+        padding: 0.75rem 1.25rem !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        flex-shrink: 0;
       }
 
       /* Navbar Links */
       .nav-links {
-        gap: 1rem;
+        display: flex;
+        gap: 1.25rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 0.25rem 0;
+        margin-left: 1.25rem;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
       }
 
       .nav-links a {
-        font-size: 0.65rem;
+        font-size: 0.68rem;
+        flex-shrink: 0;
       }
 
       /* Hero section spacing & elements */
