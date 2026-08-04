@@ -1018,7 +1018,7 @@
     /* CERTIFICATIONS */
     .certs-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
 
@@ -1300,6 +1300,12 @@
 
     .d4 {
       animation-delay: 0.7s;
+    }
+
+    @media (max-width: 992px) {
+      .certs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     /* MOBILE STYLES */
@@ -1875,6 +1881,16 @@
           </div>
         </div>
       </div>
+      <div class="cert-card" data-cert-pdf="prompt_engineering%20Certificate.pdf"
+        data-cert-title="One Million Prompters — AI Prompt Engineering">
+        <div class="cert-provider">Government of Dubai</div>
+        <div class="cert-title">One Million Prompters — AI Prompt Engineering</div>
+        <div class="cert-footer">
+          <div class="cert-badge">
+            <span style="font-size: 0.8rem;">🤖</span> AI &amp; Prompt Engineering Initiative
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2025,6 +2041,12 @@
 
     document.querySelectorAll('.cert-card').forEach(card => {
       card.addEventListener('click', () => {
+        const pdfPath = card.getAttribute('data-cert-pdf');
+        if (pdfPath) {
+          window.open(pdfPath, '_blank');
+          return;
+        }
+
         const imgPath = card.getAttribute('data-cert-img');
         const title = card.getAttribute('data-cert-title');
         certModalImg.src = imgPath;
