@@ -226,6 +226,20 @@
       box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
     }
 
+    .nav-logo-text {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 0.75rem;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-logo:hover .nav-logo-text {
+      color: var(--cyan);
+    }
+
     .nav-links {
       display: flex;
       gap: 2.5rem;
@@ -388,9 +402,8 @@
 
     h1 {
       font-family: 'Orbitron', monospace;
-      font-size: clamp(2.8rem, 5.5vw, 5rem);
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.1;
       letter-spacing: -0.02em;
       margin-bottom: 1.5rem;
     }
@@ -398,10 +411,13 @@
     .h1-name {
       display: block;
       color: var(--text);
+      font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+      margin-bottom: 0.5rem;
     }
 
     .h1-role {
       display: block;
+      font-size: clamp(1.6rem, 3.2vw, 2.8rem);
       background: linear-gradient(135deg, var(--glow) 0%, var(--cyan) 50%, var(--lime) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1339,6 +1355,10 @@
         flex-shrink: 0;
       }
 
+      .nav-logo-text {
+        display: none;
+      }
+
       /* Navbar Links */
       .nav-links {
         display: flex;
@@ -1555,6 +1575,7 @@
   <nav>
     <a href="#hero" class="nav-logo">
       <img src="profile.jpg" alt="Rohan K Cherian">
+      <span class="nav-logo-text">Rohan K Cherian</span>
     </a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
@@ -1578,12 +1599,12 @@
         Open to opportunities
       </div>
       <h1 class="fade-up d1">
-        <span class="h1-name">Rohan K<br>Cherian.</span>
-        <span class="h1-role">Software<br>Developer</span>
+        <span class="h1-name">Rohan K Cherian.</span>
+        <span class="h1-role">Aspiring Software Developer</span>
       </h1>
       <p class="hero-sub fade-up d2">
-        MCA student building scalable, user-focused software.
-        Passionate about clean architecture, backend systems, and real-world problem solving.
+        Advancing clean code, system architecture, and modern software solutions.
+        <span style="display: block; margin-top: 0.5rem; opacity: 0.8; font-size: 0.85rem;">MCA student building scalable, user-focused applications.</span>
       </p>
       <div class="hero-cta fade-up d3">
         <a href="#projects" class="btn-primary">View Projects →</a>
