@@ -662,7 +662,7 @@
     /* PROJECTS */
     .projects-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
 
@@ -676,7 +676,10 @@
       transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
       text-decoration: none;
       color: inherit;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
     }
 
     .project-card::before {
@@ -696,17 +699,6 @@
       border-color: rgba(168, 85, 247, 0.35);
       transform: translateY(-6px);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(124, 58, 237, 0.1);
-    }
-
-    .project-card.featured {
-      grid-column: 1 / -1;
-    }
-
-    .project-card.featured .featured-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: start;
     }
 
     .project-num {
@@ -731,6 +723,7 @@
       line-height: 1.8;
       margin-bottom: 1.5rem;
       font-weight: 300;
+      flex-grow: 1;
     }
 
     .project-tags {
@@ -1303,6 +1296,9 @@
     }
 
     @media (max-width: 992px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
       .certs-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1397,19 +1393,9 @@
         gap: 3rem;
       }
 
-      /* Featured project card responsive layout */
-      .project-card.featured .featured-body {
+      /* Projects layout responsive */
+      .projects-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
-      .project-card.featured {
-        padding: 1.5rem;
-      }
-
-      .project-terminal {
-        padding: 1rem;
-        font-size: 0.65rem;
       }
 
       /* Skills list responsiveness */
@@ -1698,114 +1684,55 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-label">What I've Built</div>
-    <h2>Selected<br>Projects.</h2>
+    <h2>Projects.</h2>
     <div class="projects-grid">
 
       <a href="https://github.com/rohancherian2003/ShareAbite" target="_blank" rel="noopener noreferrer"
-        class="project-card featured">
-        <div class="project-num">01 — FEATURED GROUP PROJECT</div>
-        <div class="featured-body">
-          <div>
-            <div class="project-title">ShareAbite</div>
-            <p class="project-desc">A collaborative full-stack platform built as a group project connecting food donors
-              — restaurants and individuals — with
-              receivers like NGOs and shelters, to reduce food waste and coordinate real-time donations. Built with a
-              focus on impact, usability, and live data synchronisation.</p>
-            <div class="project-tags">
-              <span class="tag">React</span>
-              <span class="tag">Vite</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Express</span>
-              <span class="tag">Firebase Firestore</span>
-              <span class="tag">JWT</span>
-              <span class="tag">Recharts</span>
-              <span class="tag">Group Project</span>
-            </div>
-          </div>
-          <div class="project-terminal">
-            <span class="t-muted">$ </span><span class="t-green">POST</span> <span
-              class="t-cyan">/api/donations</span><br>
-            <span class="t-green">✓</span> donor verified (JWT)<br>
-            <span class="t-green">✓</span> location indexed<br>
-            <span class="t-green">✓</span> receiver notified<br>
-            <span class="t-green">✓</span> firestore synced<br>
-            <br>
-            <span class="t-muted">$ </span><span class="t-purple">GET</span> <span
-              class="t-cyan">/api/receivers/nearby</span><br>
-            <span class="t-cyan">→</span> 3 NGOs matched<br>
-            <span class="t-cyan">→</span> ETA: 12 mins<br>
-            <span class="t-cyan">→</span> Status: <span class="t-green">active</span>
-          </div>
+        class="project-card">
+        <div class="project-num">01 — POST GRADUATE PROJECT</div>
+        <div class="project-title">ShareAbite</div>
+        <p class="project-desc">A collaborative full-stack platform built as a group project connecting food donors
+          — restaurants and individuals — with
+          receivers like NGOs and shelters, to reduce food waste and coordinate real-time donations. Built with a
+          focus on impact, usability, and live data synchronisation.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">Firebase Firestore</span>
         </div>
         <div class="project-arrow">↗</div>
       </a>
 
       <a href="https://github.com/rohancherian2003/E-Farming-System" target="_blank" rel="noopener noreferrer"
-        class="project-card featured">
+        class="project-card">
         <div class="project-num">02 — UNDERGRADUATE PROJECT</div>
-        <div class="featured-body">
-          <div>
-            <div class="project-title">E-Farming System</div>
-            <p class="project-desc">A comprehensive e-commerce and agricultural management platform built as an
-              undergraduate
-              project connecting farmers directly with buyers. Farmers list products, buyers purchase securely —
-              bridging the rural-digital gap with modern web tech.</p>
-            <div class="project-tags">
-              <span class="tag">Django</span>
-              <span class="tag">Firebase Firestore</span>
-              <span class="tag">Python</span>
-              <span class="tag">Undergraduate Project</span>
-            </div>
-          </div>
-          <div class="project-terminal">
-            <span class="t-muted">$ </span><span class="t-green">python</span> <span class="t-cyan">manage.py
-              runserver</span><br>
-            <span class="t-green">✓</span> django dev server initialized<br>
-            <span class="t-green">✓</span> firestore connection established<br>
-            <span class="t-green">✓</span> security rules verified<br>
-            <br>
-            <span class="t-muted">$ </span><span class="t-purple">POST</span> <span
-              class="t-cyan">/api/products/list</span><br>
-            <span class="t-cyan">→</span> farmer id authorized<br>
-            <span class="t-cyan">→</span> item indexed: Organic Tomatoes<br>
-            <span class="t-cyan">→</span> status: <span class="t-green">published</span>
-          </div>
+        <div class="project-title">E-Farming System</div>
+        <p class="project-desc">A comprehensive e-commerce and agricultural management platform built as an
+          undergraduate
+          project connecting farmers directly with buyers. Farmers list products, buyers purchase securely —
+          bridging the rural-digital gap with modern web tech.</p>
+        <div class="project-tags">
+          <span class="tag">Django</span>
+          <span class="tag">Firebase Firestore</span>
+          <span class="tag">Python</span>
         </div>
         <div class="project-arrow">↗</div>
       </a>
 
       <a href="https://github.com/ANWIN2JOHN/campus-lost-found" target="_blank" rel="noopener noreferrer"
-        class="project-card featured">
+        class="project-card">
         <div class="project-num">03 — INTERNSHIP PROJECT</div>
-        <div class="featured-body">
-          <div>
-            <div class="project-title">Campus Lost & Found</div>
-            <p class="project-desc">A full-stack university utility system featuring a secure Express/TypeScript API with JWT multi-token authentication, Joi validation, and a custom Mongoose-driven 60-day automatic claims lifecycle.</p>
-            <div class="project-tags">
-              <span class="tag">React 18</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Express</span>
-              <span class="tag">MongoDB</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">JWT Auth</span>
-              <span class="tag">Joi Validation</span>
-            </div>
-          </div>
-          <div class="project-terminal">
-            <span class="t-muted">$ </span><span class="t-green">GET</span> <span
-              class="t-cyan">/api/items/lost?page=1</span><br>
-            <span class="t-green">✓</span> pagination verified (limit=6)<br>
-            <span class="t-green">✓</span> countdown active (60 days)<br>
-            <span class="t-green">✓</span> records loaded successfully<br>
-            <br>
-            <span class="t-muted">$ </span><span class="t-purple">PUT</span> <span
-              class="t-cyan">/api/items/found/claim/123</span><br>
-            <span class="t-cyan">→</span> jwt token verified (Access/Refresh)<br>
-            <span class="t-cyan">→</span> item marked: <span class="t-green">claimed</span><br>
-            <span class="t-cyan">→</span> archived in DisposedRecords/ClaimedItems
-          </div>
+        <div class="project-title">Campus Lost & Found</div>
+        <p class="project-desc">A full-stack university utility system enabling public item browsing, lost/found reporting, and admin lifecycles. Features a 60-day automatic claims countdown timer, secure role-based administration, and structured disposal history tracking.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB Atlas</span>
+          <span class="tag">Tailwind CSS</span>
         </div>
         <div class="project-arrow">↗</div>
       </a>
