@@ -1609,7 +1609,7 @@
           <div class="float-label">Postgraduate</div>
         </div>
         <div class="float-card">
-          <div class="float-num">2+</div>
+          <div class="float-num">3+</div>
           <div class="float-label">Projects Built</div>
         </div>
         <div class="float-card">
@@ -1666,7 +1666,7 @@
           <div class="stat-orb-glow"></div>
         </div>
         <div class="stat-orb">
-          <div class="stat-orb-num">2+</div>
+          <div class="stat-orb-num">3+</div>
           <div class="stat-orb-text">
             <div class="stat-orb-title">Projects Shipped</div>
             <div class="stat-orb-sub">Full-stack builds</div>
@@ -1775,6 +1775,41 @@
         <div class="project-arrow">↗</div>
       </a>
 
+      <a href="https://github.com/ANWIN2JOHN/campus-lost-found" target="_blank" rel="noopener noreferrer"
+        class="project-card featured">
+        <div class="project-num">03 — INTERNSHIP PROJECT</div>
+        <div class="featured-body">
+          <div>
+            <div class="project-title">Campus Lost & Found</div>
+            <p class="project-desc">A full-stack university utility system featuring a secure Express/TypeScript API with JWT multi-token authentication, Joi validation, and a custom Mongoose-driven 60-day automatic claims lifecycle.</p>
+            <div class="project-tags">
+              <span class="tag">React 18</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">JWT Auth</span>
+              <span class="tag">Joi Validation</span>
+            </div>
+          </div>
+          <div class="project-terminal">
+            <span class="t-muted">$ </span><span class="t-green">GET</span> <span
+              class="t-cyan">/api/items/lost?page=1</span><br>
+            <span class="t-green">✓</span> pagination verified (limit=6)<br>
+            <span class="t-green">✓</span> countdown active (60 days)<br>
+            <span class="t-green">✓</span> records loaded successfully<br>
+            <br>
+            <span class="t-muted">$ </span><span class="t-purple">PUT</span> <span
+              class="t-cyan">/api/items/found/claim/123</span><br>
+            <span class="t-cyan">→</span> jwt token verified (Access/Refresh)<br>
+            <span class="t-cyan">→</span> item marked: <span class="t-green">claimed</span><br>
+            <span class="t-cyan">→</span> archived in DisposedRecords/ClaimedItems
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
     </div>
   </section>
 
@@ -1838,13 +1873,13 @@
         <div>
           <div class="exp-role">Backend Developer Intern</div>
           <div class="exp-company">Kristu Jayanti Software Development Center</div>
-          <p class="exp-desc">Working as part of the backend development team on real-world software projects, gaining
-            hands-on experience in production-grade development workflows.</p>
+          <p class="exp-desc">Designed and implemented a full-stack **Campus Lost & Found System** using React, Express, Node.js, and MongoDB, streamlining university item recovery and administrative claim-and-disposal lifecycles.</p>
           <ul class="exp-bullets">
-            <li>Contributing to backend development and API implementation</li>
-            <li>Working with databases and server-side logic</li>
-            <li>Collaborating with team members on development workflows</li>
-            <li>Gaining hands-on experience in software development and debugging</li>
+            <li>Architected a secure Express/TypeScript RESTful API with JWT-based multi-token authentication (Access/Refresh tokens) and role-based access controls.</li>
+            <li>Engineered custom Mongoose lifecycle logic for a 60-day automatic countdown, dynamically updating item status (Active, Expiring, Last 10 Days, Expired).</li>
+            <li>Implemented robust payload validation using Joi schemas and integrated a global error-handling middleware for enhanced API resilience.</li>
+            <li>Created database schemas for ClaimedItems and DisposedRecords to maintain audit trails for claims, donations, and disposal history.</li>
+            <li>Collaborated on frontend integration, linking React API services with backend endpoints to ensure real-time client-server sync.</li>
           </ul>
           <a href="KJUSDC%20Intern%20Certificate.pdf" target="_blank" class="exp-cert-btn">
             View Internship Certificate ↗
