@@ -905,7 +905,7 @@
     .exp-item::before {
       content: '';
       position: absolute;
-      left: 220px;
+      left: calc(220px + 1.5rem);
       top: 0;
       bottom: 0;
       width: 1px;
@@ -916,6 +916,9 @@
       font-size: 0.72rem;
       color: var(--muted);
       line-height: 1.8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .exp-year {
@@ -1790,8 +1793,8 @@
       <div class="exp-item">
         <div class="exp-meta">
           <span class="exp-year">May 2026 — June 2026</span>
-          1 month<br>
-          <span class="exp-location">Bengaluru, On-site</span>
+          <span class="exp-duration">1 month</span>
+          <span class="exp-location">Kristu Jayanti (Deemed to be University), Bengaluru, On-site</span>
           <div class="exp-status">● Completed</div>
         </div>
         <div>
