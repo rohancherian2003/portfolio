@@ -170,7 +170,7 @@
       display: block;
       font-size: 0.95rem;
     }
-    
+
     .theme-toggle-btn .theme-icon-moon {
       display: none;
     }
@@ -1324,8 +1324,10 @@
         flex-shrink: 1;
         min-width: 0;
         -webkit-overflow-scrolling: touch;
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
       }
 
       .theme-toggle-btn {
@@ -1334,7 +1336,8 @@
       }
 
       .nav-links::-webkit-scrollbar {
-        display: none; /* Chrome, Safari, Opera */
+        display: none;
+        /* Chrome, Safari, Opera */
       }
 
       .nav-links a {
@@ -1440,7 +1443,8 @@
     .cert-modal {
       display: none;
       position: fixed;
-      z-index: 9500; /* Above nav (100) but below cursor (9999) */
+      z-index: 9500;
+      /* Above nav (100) but below cursor (9999) */
       left: 0;
       top: 0;
       width: 100%;
@@ -1641,7 +1645,7 @@
           <div class="stat-orb-num">1</div>
           <div class="stat-orb-text">
             <div class="stat-orb-title">Completed Internship</div>
-            <div class="stat-orb-sub">Backend dev, Bengaluru</div>
+            <div class="stat-orb-sub">Backend dev, Kristu Jayanti University</div>
           </div>
           <div class="stat-orb-glow"></div>
         </div>
@@ -1665,7 +1669,8 @@
     <h2>Selected<br>Projects.</h2>
     <div class="projects-grid">
 
-      <a href="https://github.com/rohancherian2003/ShareAbite" target="_blank" rel="noopener noreferrer" class="project-card featured">
+      <a href="https://github.com/rohancherian2003/ShareAbite" target="_blank" rel="noopener noreferrer"
+        class="project-card featured">
         <div class="project-num">01 — FEATURED GROUP PROJECT</div>
         <div class="featured-body">
           <div>
@@ -1704,7 +1709,8 @@
         <div class="project-arrow">↗</div>
       </a>
 
-      <a href="https://github.com/rohancherian2003/E-Farming-System" target="_blank" rel="noopener noreferrer" class="project-card featured">
+      <a href="https://github.com/rohancherian2003/E-Farming-System" target="_blank" rel="noopener noreferrer"
+        class="project-card featured">
         <div class="project-num">02 — UNDERGRADUATE PROJECT</div>
         <div class="featured-body">
           <div>
@@ -1795,7 +1801,7 @@
           <span class="exp-year">May 2026 — June 2026</span>
           <span class="exp-duration">1 month</span>
           <span class="exp-location">Kristu Jayanti (Deemed to be University), Bengaluru, On-site</span>
-          <div class="exp-status">● Completed</div>
+          <div class="exp-status">Completed</div>
         </div>
         <div>
           <div class="exp-role">Backend Developer Intern</div>
@@ -1820,7 +1826,8 @@
     <div class="section-label">Verified Skills</div>
     <h2>Certifications.</h2>
     <div class="certs-grid">
-      <div class="cert-card" data-cert-img="power_platform_fundamentals.png" data-cert-title="Microsoft Certified: Power Platform Fundamentals">
+      <div class="cert-card" data-cert-img="power_platform_fundamentals.png"
+        data-cert-title="Microsoft Certified: Power Platform Fundamentals">
         <div class="cert-provider">Microsoft</div>
         <div class="cert-title">Microsoft Certified : Power Platform Fundamentals</div>
         <div class="cert-footer">
@@ -1829,7 +1836,8 @@
           </div>
         </div>
       </div>
-      <div class="cert-card" data-cert-img="azure_fundamentals.png" data-cert-title="Microsoft Certified: Azure Fundamentals">
+      <div class="cert-card" data-cert-img="azure_fundamentals.png"
+        data-cert-title="Microsoft Certified: Azure Fundamentals">
         <div class="cert-provider">Microsoft</div>
         <div class="cert-title">Microsoft Certified : Azure Fundamentals</div>
         <div class="cert-footer">
@@ -1992,7 +2000,7 @@
         const title = card.getAttribute('data-cert-title');
         certModalImg.src = imgPath;
         certModalCaption.textContent = title;
-        
+
         certModal.style.display = 'flex';
         // Force reflow
         certModal.offsetHeight;
