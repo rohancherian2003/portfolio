@@ -408,18 +408,34 @@
       margin-bottom: 1.5rem;
     }
 
-    .h1-name,
-    .h2-name {
+    .h1-name {
       display: block;
       color: var(--text);
       font-size: clamp(2.2rem, 4.5vw, 4.2rem);
       margin-bottom: 0.5rem;
     }
 
-    .h1-role,
-    .h3-role {
+    .h2-name {
+      display: block;
+      color: var(--text);
+      font-size: clamp(1.4rem, 2.8vw, 2.5rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .h1-role {
       display: block;
       font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+      background: linear-gradient(135deg, var(--glow) 0%, var(--cyan) 50%, var(--lime) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient-shift 4s ease infinite;
+    }
+
+    .h3-role {
+      display: block;
+      font-size: clamp(1.1rem, 2.2vw, 1.8rem);
       background: linear-gradient(135deg, var(--glow) 0%, var(--cyan) 50%, var(--lime) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
