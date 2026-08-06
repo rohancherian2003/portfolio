@@ -618,10 +618,7 @@
 
     /* ABOUT */
     .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 5rem;
-      align-items: start;
+      max-width: 800px;
     }
 
     .about-text p {
@@ -635,62 +632,6 @@
     .about-text p strong {
       color: var(--text);
       font-weight: 500;
-    }
-
-    .about-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .stat-orb {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 1.2rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    .stat-orb:hover {
-      border-color: rgba(168, 85, 247, 0.4);
-      transform: translateX(6px);
-    }
-
-    .stat-orb-num {
-      font-family: 'Orbitron', monospace;
-      font-weight: 900;
-      font-size: 2rem;
-      color: var(--glow);
-      min-width: 3.5rem;
-      line-height: 1;
-    }
-
-    .stat-orb-text {}
-
-    .stat-orb-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .stat-orb-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .stat-orb-glow {
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
     }
 
     /* PROJECTS */
@@ -1425,12 +1366,6 @@
         font-size: clamp(2rem, 8vw, 3.5rem);
       }
 
-      /* About grid stacking */
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-
       /* Projects layout responsive */
       .projects-grid {
         grid-template-columns: 1fr;
@@ -1679,40 +1614,7 @@
         <p>My goal is to grow as a software developer by <strong>contributing to impactful projects</strong> and
           collaborating with teams that value innovation and continuous learning.</p>
       </div>
-      <div class="about-stats">
-        <div class="stat-orb">
-          <div class="stat-orb-num">MCA</div>
-          <div class="stat-orb-text">
-            <div class="stat-orb-title">Postgraduate Study</div>
-            <div class="stat-orb-sub">Computer Applications</div>
-          </div>
-          <div class="stat-orb-glow"></div>
-        </div>
-        <div class="stat-orb">
-          <div class="stat-orb-num">3</div>
-          <div class="stat-orb-text">
-            <div class="stat-orb-title">Projects Shipped</div>
-            <div class="stat-orb-sub">Full-stack builds</div>
-          </div>
-          <div class="stat-orb-glow"></div>
-        </div>
-        <div class="stat-orb">
-          <div class="stat-orb-num">1</div>
-          <div class="stat-orb-text">
-            <div class="stat-orb-title">Completed Internship</div>
-            <div class="stat-orb-sub">Backend dev, Kristu Jayanti University</div>
-          </div>
-          <div class="stat-orb-glow"></div>
-        </div>
-        <div class="stat-orb">
-          <div class="stat-orb-num">∞</div>
-          <div class="stat-orb-text">
-            <div class="stat-orb-title">Curiosity</div>
-            <div class="stat-orb-sub">Never stops learning</div>
-          </div>
-          <div class="stat-orb-glow"></div>
-        </div>
-      </div>
+
     </div>
   </section>
 
